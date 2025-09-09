@@ -1,0 +1,115 @@
+:root{
+  --max-w: 1200px;
+  --accent: #e9a6b0;
+  --muted: #9b9b9b;
+  --bg: #fafafa;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px;}
+
+/* topbar + header */
+.topbar{background:#f3f9f8;border-bottom:1px solid #f0f0f0;font-size:14px;}
+.topbar-inner{display:flex;justify-content:space-between;padding:8px 0;align-items:center}
+.topbar .promo{color:var(--muted)}
+.topbar .actions a{margin-left:12px;text-decoration:none;color:#333}
+
+.header-main{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{font-size:22px}
+.logo-text{font-family:"Playfair Display",serif;font-size:22px}
+.logo-text span{font-weight:600;color:var(--accent)}
+
+.main-nav{display:flex;gap:18px}
+.main-nav a{color:#333;text-decoration:none;font-weight:500}
+.header-search input{padding:8px 12px;border-radius:20px;border:1px solid #e3e3e3;min-width:160px}
+
+/* HERO */
+.hero{background:var(--bg);padding:10px 0 40px}
+.carousel{position:relative;overflow:hidden;border-radius:6px}
+.slides{display:flex;transition:transform .6s ease}
+.slide{min-width:100%;height:420px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:40px;border-radius:6px;position:relative}
+.slide::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;top:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0.0) 30%, rgba(255,255,255,0.85) 85%);
+  border-radius:6px;
+}
+.slide-content{position:relative;z-index:2;max-width:520px}
+.slide-content h1{font-family:"Playfair Display",serif;font-size:48px;margin:0;color:#111}
+.slide-content p{margin:10px 0;color:#444}
+.slide-content .btn{display:inline-block;padding:10px 16px;border-radius:6px;background:#111;color:#fff;text-decoration:none;margin-top:8px}
+
+/* Carousel controls */
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.9);border:0;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:20px;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.carousel-btn.prev{left:12px}
+.carousel-btn.next{right:12px}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:8px;z-index:6}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(0,0,0,0.15);cursor:pointer}
+.dots button.active{background:#111}
+
+/* New arrival */
+.section-title{text-align:center;font-family:"Playfair Display",serif;font-size:30px;margin:36px 0 18px;color:#111}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:60px}
+
+/* product card */
+.product-card{background:#fff;border-radius:8px;border:1px solid #eee;padding:14px;display:flex;flex-direction:column;align-items:stretch;min-height:420px}
+.product-card img{width:100%;border-radius:6px;margin-bottom:12px}
+.product-card h3{margin:0 0 6px;font-size:18px}
+.product-card .price{color:var(--muted);font-weight:600;margin-bottom:12px}
+.product-card .btn-buy{background:#111;color:#fff;text-decoration:none;padding:10px;border-radius:6px;text-align:center;display:block}
+
+/* footer */
+.site-footer{background:#f7f7f7;padding:28px 0;border-top:1px solid #eee}
+.footer-grid{display:flex;gap:20px;justify-content:space-between}
+.footer-grid h4{margin:0 0 8px}
+.footer-grid ul{list-style:none;padding:0;margin:0}
+.footer-grid a{color:#333;text-decoration:none}
+
+/* responsive */
+@media (max-width: 980px){
+  .main-nav{display:none}
+  .slide{height:360px}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .header-search input{min-width:120px}
+/* Modal popup */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 10; 
+  left: 0; top: 0; width: 100%; height: 100%; 
+  overflow: auto; 
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.close {
+  position: absolute;
+  right: 15px; top: 10px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+}
+@media (max-width:600px){
+  .container{padding:0 14px}
+  .slide{height:260px;padding:20px}
+  .slide-content h1{font-size:28px}
+  .products-grid{grid-template-columns:1fr}
+  .footer-grid{flex-direction:column;gap:12px}
+}
